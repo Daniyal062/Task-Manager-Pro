@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Task Manager</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="todo-card">
+        <h2>Task Manager</h2>
+        
+        <div class="input-row">
+            <input type="text" id="input-task" placeholder="What's on your mind?">
+            <button id="add-btn">Add Task</button>
+        </div>
+
+        <div class="controls">
+            <div class="filters">
+                <button onclick="filterTasks('all')">All</button>
+                <button onclick="filterTasks('active')">Active</button>
+                <button onclick="filterTasks('completed')">Done</button>
+            </div>
+            <button id="clear-all-btn" class="danger-btn">Clear All</button>
+        </div>
+
+        <ul id="taskList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

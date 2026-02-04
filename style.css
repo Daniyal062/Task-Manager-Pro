@@ -1,0 +1,102 @@
+:root {
+    --primary: #4a90e2;
+    --danger: #e74c3c;
+    --success: #2ecc71;
+    --text: #2c3e50;
+    --bg: #f0f2f5;
+}
+
+body {
+    background-color: var(--bg);
+    font-family: 'Segoe UI', sans-serif;
+    display: flex;
+    justify-content: center;
+    padding-top: 50px;
+    color: var(--text);
+}
+
+.todo-card {
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.input-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+input {
+    flex: 1;
+    padding: 12px;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    transition: border-color 0.3s;
+}
+
+input:focus { border-color: var(--primary); }
+
+button {
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 0.2s, opacity 0.2s;
+}
+
+button:active { transform: scale(0.95); }
+
+#add-btn { background: var(--primary); color: white; }
+
+.controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.filters button { background: #eee; font-size: 0.8rem; }
+
+.danger-btn { background: var(--danger); color: white; font-size: 0.8rem; }
+
+/* --- Animations --- */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slideOut {
+    to { opacity: 0; transform: translateX(50px); }
+}
+
+.task-item {
+    background: #fff;
+    border-left: 5px solid var(--primary);
+    padding: 12px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+    display: flex;
+    flex-direction: column;
+    animation: slideIn 0.3s ease forwards;
+    cursor: pointer;
+}
+
+.task-item.removing { animation: slideOut 0.3s ease forwards; }
+
+.task-item.completed {
+    border-left-color: var(--success);
+    background-color: #f9f9f9;
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.task-item small { color: #888; margin-top: 5px; }
+
+#empty-msg { text-align: center; color: #aaa; margin-top: 20px; }
